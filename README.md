@@ -1,25 +1,36 @@
-# The Mystery Jar
+# The Mystery Jar · جرّة المفاجآت
 
-Shake a glowing glass jar of notes to reveal a surprise activity: Chill, Adventure, Together or Random (25 ideas each). Save favourites on your device. No account, no database, works offline.
+A Bahrain-focused lifestyle and activity picker. Shake a glowing jar and a folded note reveals something to do, chosen by your mood, budget (BHD), time, company, indoor/outdoor, home/out, weather and area. English and Arabic (right-to-left), light and dark modes, installable and offline. No account, no server, no tracking.
 
-## Files
-- `index.html`: the whole app (layout, styling and behaviour)
-- `manifest.webmanifest`: app name, icon and full-screen settings, used for "Add to Home Screen"
-- `sw.js`: the service worker, which saves the app on the phone so it works offline
-- `icons/`: the app icon in every size
-- `fonts/`: the two typefaces, stored locally so they work offline
+## What's inside
+| File | What it does |
+|---|---|
+| `index.html` | Page layout: jar, tabs, cards, filter sheet |
+| `css/app.css` | Purple and gold design, light/dark modes, RTL, animations |
+| `js/data.js` | 169 activities (EN + AR), Bahrain areas and landmarks, 30 conversation cards, 15 partner challenges |
+| `js/i18n.js` | All interface text in English and Arabic |
+| `js/app.js` | Picking engine, filters, weather rules, XP/levels/streaks/achievements, favourites, history, sharing, sound |
+| `sw.js` | Service worker: saves the app for offline use |
+| `manifest.webmanifest` | App name, icons, full-screen settings |
+| `icons/` | App icon and iPhone launch screens |
+| `fonts/` | DM Serif Display, Plus Jakarta Sans, Noto Kufi Arabic (stored locally for offline use) |
 
-## Host it for free (GitHub Pages)
-1. Put these files in a public GitHub repository.
-2. In the repository, open **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-3. After a minute the app is live at `https://<your-username>.github.io/<repository-name>/`.
+## How suggestions are picked (not AI)
+Activities are filtered by your choices, season and weather, then picked at random with weights: mood and area matches, categories you save or complete often, and favourites count up; things you skipped, drew recently or completed in the last 14 days count down. It all runs on the device.
 
-It also works on any static host (Netlify, Cloudflare Pages, Vercel): upload the folder as-is, no build step.
+## Places and facts
+Places are long-established public landmarks and areas. Map buttons search Apple or Google Maps by name. The app states no opening hours, prices or event dates, and tells people to check official sources. Costs are rough budget tiers for filtering only.
 
-## Install on iPhone
-Open the link in **Safari**, tap **Share**, then **Add to Home Screen**. It opens full-screen from its own icon.
+## Status
+- Done: everything above.
+- Not built yet: live weather (planned with Open-Meteo, free, no API key); AI-generated ideas (would need a paid API and a small server, so it needs the owner's permission first).
+
+## Host it (GitHub Pages, free)
+1. Put these files in a GitHub repository (Pages on a free account needs it to be public).
+2. Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.
+3. Open `https://<username>.github.io/<repo>/` in Safari → Share → Add to Home Screen.
+
+Any static host works (Netlify, Cloudflare Pages): upload the folder as-is.
 
 ## Updating
-After changing any file, raise `VERSION` in `sw.js` (for example to `mystery-jar-v2`) so installed copies pick up the change.
-
-Favourites are stored in the browser on each device (localStorage), so they aren't shared between devices.
+After changing any file, raise `VERSION` in `sw.js` so installed copies fetch the update.

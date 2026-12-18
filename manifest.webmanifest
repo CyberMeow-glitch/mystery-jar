@@ -1,19 +1,41 @@
 {
   "name": "The Mystery Jar",
   "short_name": "Mystery Jar",
-  "description": "Shake a glowing jar of notes to reveal a surprise activity. Chill, Adventure, Together or Random.",
+  "description": "Shake a glowing jar of notes to discover things to do in Bahrain: by mood, budget, time, company and weather. English and Arabic.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "portrait",
-  "background_color": "#1e0b36",
-  "theme_color": "#1e0b36",
-  "categories": ["lifestyle", "entertainment"],
+  "background_color": "#170828",
+  "theme_color": "#170828",
+  "categories": [
+    "lifestyle",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "dir": "auto"
 }
