@@ -1,0 +1,22 @@
+The Mystery Jar (جرّة المفاجآت)
+Copyright (c) 2026 Fatema Rahimi. All rights reserved.
+
+This software, including its source code, design, icon, illustrations, activity
+texts in English and Arabic, and all other content in this repository, is the
+property of Fatema Rahimi.
+
+You may use the app at https://cybermeow-glitch.github.io/mystery-jar/ for
+personal use. The source code is publicly visible on GitHub, and GitHub's Terms
+of Service allow you to view it and fork it on GitHub. Apart from that, no
+permission is granted to copy, modify, publish, distribute, sublicense, sell or
+host this software or its content, in whole or in part, without prior written
+permission from the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. Activity ideas
+are suggestions only; check opening times, prices, weather and safety yourself.
+
+Third-party components, which keep their own licences:
+- Fonts: DM Serif Display, Plus Jakarta Sans and Noto Kufi Arabic, under the
+  SIL Open Font License 1.1 (see fonts/OFL-*.txt).
+- Live weather data: Open-Meteo.com, licensed under CC BY 4.0
+  (https://open-meteo.com/). The free Open-Meteo API is for non-commercial use.

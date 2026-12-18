@@ -487,7 +487,8 @@ async function shareText(text) {
     if (navigator.share) { await navigator.share({ title: t.appName, text }); return; }
   } catch (e) { if (e && e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text); toast(t.copied); return; } catch (e) {}
-  const box = $("shareBox"); box.hidden = false; box.value = text; box.select(); toast(t.shareFail);
+  if (veilOpen()) { const box = $("shareBox"); box.hidden = false; box.value = text; box.select(); toast(t.shareFail); return; }
+  $("copyBox").value = text; $("copyVeil").classList.add("on"); setTimeout(() => $("copyBox").select(), 50);
 }
 function shareCur() {
   const a = cur, [ti, d] = L(a);
@@ -588,6 +589,8 @@ const setSound = on => { set("sound", on); renderSettings(); if (on) tone(880, .
 $("snd-on").addEventListener("click", () => setSound(true));
 $("snd-off").addEventListener("click", () => setSound(false));
 $("soundBtn").addEventListener("click", () => setSound(!P.sound));
+$("shareApp").addEventListener("click", () => shareText(`${tr().shareAppText}\nhttps://cybermeow-glitch.github.io/mystery-jar/`));
+$("copyClose").addEventListener("click", () => $("copyVeil").classList.remove("on"));
 $("installX").addEventListener("click", () => { set("tipOff", true); renderJar(); });
 $("copyData").addEventListener("click", async () => {
   const text = JSON.stringify(S);

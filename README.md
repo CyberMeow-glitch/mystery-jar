@@ -35,3 +35,8 @@ Any static host works (Netlify, Cloudflare Pages): upload the folder as-is.
 
 ## Updating
 After changing any file, raise `VERSION` in `sw.js` so installed copies fetch the update.
+
+## Copyright and licence
+© 2026 Fatema Rahimi. All rights reserved. See [LICENSE](LICENSE). The source is visible here, but copying, modifying or republishing it needs written permission. Fonts are under the SIL Open Font License 1.1 (`fonts/OFL-*.txt`); weather data is from Open-Meteo (CC BY 4.0, non-commercial free tier).
+
+Privacy policy: [privacy.html](privacy.html). Share card and QR code: `marketing/share-card.png`, `icons/qr.png`.

@@ -188,6 +188,12 @@ try{var s=JSON.parse(localStorage.getItem("mysteryJar.v2")||"{}").prefs||{};var 
   <p class="muted"><span data-t="weatherCredit"></span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
   <h3 data-t="roadmap">Coming later</h3>
   <ul class="road"><li data-t="roadmapAI"></li></ul>
+  <h3 data-t="shareApp">Share the app</h3>
+  <div class="shareapp">
+    <img src="icons/qr.png" alt="QR code for The Mystery Jar" width="180" height="180">
+    <div><p class="muted" data-t="shareAppSub"></p><button type="button" class="gold" id="shareApp" data-t="shareApp">Share the app</button></div>
+  </div>
+  <p class="legal"><a href="privacy.html" data-t="privacy">Privacy policy</a><br><span data-t="copyright">© 2026 Fatema Rahimi. All rights reserved.</span></p>
 </section>
 </main>
 
@@ -234,6 +240,9 @@ try{var s=JSON.parse(localStorage.getItem("mysteryJar.v2")||"{}").prefs||{};var 
   </div>
 </div>
 
+<div class="veil" id="copyVeil" role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="sheet copysheet"><h3 id="copyTitle" data-t="copyTitle">Copy and send</h3><textarea id="copyBox" readonly aria-label="Text to copy"></textarea><button type="button" class="gold" id="copyClose" data-t="done">Done</button></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/data.js"></script>

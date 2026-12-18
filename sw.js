@@ -1,6 +1,6 @@
 // The Mystery Jar service worker: keeps the app working offline.
 // Change VERSION whenever you update any file, so phones fetch the new copy.
-const VERSION = "mystery-jar-v2.3";
+const VERSION = "mystery-jar-v2.4";
 const FILES = [
   "./",
   "./index.html",
@@ -14,6 +14,8 @@ const FILES = [
   "./js/i18n.js",
   "./js/app.js",
   "./icons/icon.svg",
+  "./icons/qr.png",
+  "./privacy.html",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
   "./icons/icon-192.png",
