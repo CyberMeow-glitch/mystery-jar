@@ -9,7 +9,7 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())
 const DAY = 864e5;
 
 /* ---------- saved state ---------- */
-const DEF = { lang: null, theme: "auto", sound: false, area: "any", homeArea: "any", wx: "auto", cat: "all",
+const DEF = { lang: null, theme: "auto", sound: false, area: "any", homeArea: "any", wx: "live", cat: "all",
   mood: "", budget: "", time: "", comp: "", io: "", at: "", cp: "together", tipOff: false };
 let S = { prefs: { ...DEF }, favs: [], hist: [], skips: {}, xp: 0, daily: {}, dailyCount: 0, ach: {}, seen: [], qi: 0, ci: 0 };
 try {
@@ -20,6 +20,7 @@ try {
     if (Array.isArray(old) && old.length) S.favs = old.map(f => ({ legacy: 1, c: f.c, t: f.t, d: f.d, at: f.at || Date.now() }));
   }
 } catch (e) {}
+if (!S.liveSet) { if (S.prefs.wx === "auto") S.prefs.wx = "live"; S.liveSet = 1; } // phase 2: live weather becomes the default once
 if (!S.prefs.lang) S.prefs.lang = (navigator.language || "").slice(0, 2) === "ar" ? "ar" : "en";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const P = S.prefs;
@@ -44,7 +45,37 @@ const placeQuery = p => p[0] === "@" ? `${AREAS[p.slice(1)].en}, Bahrain` : `${P
 /* ---------- weather & season ---------- */
 const month = () => new Date().getMonth() + 1;
 const coolSeason = () => [11, 12, 1, 2, 3].includes(month());
-const wxNow = () => P.wx !== "auto" ? P.wx : (month() >= 5 && month() <= 10 ? "hot" : "pleasant");
+const seasonWx = () => month() >= 5 && month() <= 10 ? "hot" : "pleasant";
+/* Live weather: free Open-Meteo data for Manama (fixed point; the phone's location is never used, no key needed) */
+const LIVE_URL = "https://api.open-meteo.com/v1/forecast?latitude=26.2285&longitude=50.586&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FBahrain";
+const FRESH = 30 * 60e3, USABLE = 6 * 3600e3;
+let liveState = "idle";
+const liveOk = () => S.live && Date.now() - S.live.at < USABLE;
+function classify(c) {
+  const code = c.weather_code, t = c.temperature_2m, f = c.apparent_temperature;
+  if (c.precipitation >= 0.1 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return "rain";
+  if (c.wind_speed_10m >= 40) return "dust";
+  if (f >= 42 || t >= 40) return "extreme";
+  if (f >= 33 || t >= 32) return "hot";
+  return "pleasant";
+}
+async function fetchLive(force) {
+  if (P.wx !== "live" || liveState === "loading") return;
+  if (!force && S.live && Date.now() - S.live.at < FRESH) return;
+  liveState = "loading";
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+  try {
+    const r = await fetch(LIVE_URL, { signal: ctl.signal, cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const c = (await r.json()).current;
+    if (typeof c?.temperature_2m !== "number") throw new Error("bad data");
+    S.live = { at: Date.now(), t: c.temperature_2m, f: c.apparent_temperature, cls: classify(c) };
+    liveState = "ok"; save();
+  } catch (e) { liveState = "fail"; }
+  clearTimeout(timer);
+  renderTools(); renderJar(); if ($("sheet").classList.contains("on")) renderSheet();
+}
+const wxNow = () => P.wx === "live" ? (liveOk() ? S.live.cls : seasonWx()) : P.wx === "auto" ? seasonWx() : P.wx;
 const indoorOnly = w => w === "extreme" || w === "rain" || w === "dust";
 
 /* ---------- matching ---------- */
@@ -261,9 +292,16 @@ function renderTools() {
   $("wx").value = P.wx;
   const w = wxNow(), note = $("wxNote");
   const parts = [];
+  if (P.wx === "live") {
+    if (liveOk()) {
+      const old = Date.now() - S.live.at > FRESH;
+      const hm = new Date(S.live.at).toLocaleTimeString(P.lang === "ar" ? "ar-BH-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+      parts.push(t.liveIs(Math.round(S.live.t), Math.round(S.live.f)) + (t.wxNote[w] ? "" : " · " + t.wx[w]) + (old ? " " + t.liveAt(hm) : ""));
+    } else parts.push(liveState === "fail" ? t.liveFail(t.wx[w]) : t.liveLoading);
+  }
   if (P.wx === "auto") parts.push(t.wxAutoIs(t.wx[w]));
   if (t.wxNote[w]) parts.push(t.wxNote[w]);
-  note.hidden = !t.wxNote[w]; note.textContent = parts.join(" · ");
+  note.hidden = !parts.length; note.textContent = parts.join(" · ");
   const active = filterChips();
   $("fcount").textContent = active.length || "";
   $("fsum").innerHTML = active.map(s => `<span>${esc(s)}</span>`).join("");
@@ -488,7 +526,7 @@ function show(v) {
 const set = (k, v) => { P[k] = v; save(); };
 $("cats").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; set("cat", b.dataset.cat); renderCats(); renderJar(); });
 $("area").addEventListener("change", e => { set("area", e.target.value); renderJar(); });
-$("wx").addEventListener("change", e => { set("wx", e.target.value); renderTools(); renderJar(); });
+$("wx").addEventListener("change", e => { set("wx", e.target.value); renderTools(); renderJar(); fetchLive(); });
 $("homeArea").addEventListener("change", e => { set("homeArea", e.target.value); set("area", e.target.value); renderTools(); renderJar(); });
 $("draw").addEventListener("click", drawJar);
 $("hint").addEventListener("click", e => { if (e.target.id !== "clearF") return; ["mood", "budget", "time", "comp", "io", "at"].forEach(k => P[k] = ""); P.cat = "all"; save(); renderAll(); });
@@ -568,6 +606,10 @@ addEventListener("claude:export", e => e.detail.setRows("#flist", S.favs.map(f =
 
 /* ---------- start ---------- */
 applyTheme(); applyLang(); save();
+fetchLive();
+setInterval(() => fetchLive(), FRESH);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchLive(); });
+addEventListener("online", () => fetchLive(true));
 const splash = $("splash");
 setTimeout(() => { splash.classList.add("gone"); setTimeout(() => splash.remove(), 500); }, reduce ? 0 : 900);
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

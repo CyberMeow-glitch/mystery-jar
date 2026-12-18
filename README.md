@@ -23,7 +23,8 @@ Places are long-established public landmarks and areas. Map buttons search Apple
 
 ## Status
 - Done: everything above.
-- Not built yet: live weather (planned with Open-Meteo, free, no API key); AI-generated ideas (would need a paid API and a small server, so it needs the owner's permission first).
+- Live weather: free current conditions for Manama from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0 data, no key). Refreshed every 30 minutes; if offline, the last reading (up to 6 hours old) or the season is used. Manual weather is always available.
+- Not built: AI-generated ideas (would need a paid API and a small server, so it needs the owner's permission first).
 
 ## Host it (GitHub Pages, free)
 1. Put these files in a GitHub repository (Pages on a free account needs it to be public).
