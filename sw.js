@@ -1,6 +1,6 @@
 // The Mystery Jar service worker: keeps the app working offline.
 // Change VERSION whenever you update any file, so phones fetch the new copy.
-const VERSION = "mystery-jar-v2.1";
+const VERSION = "mystery-jar-v2.2";
 const FILES = [
   "./",
   "./index.html",

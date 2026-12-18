@@ -265,6 +265,38 @@ const ACTS = [
 ["free","h",1,30,"apfm","oo","~","","Share cold water","On a hot day, hand out cold water to delivery riders or workers nearby.","وزّع الماء البارد","في يوم حار، وزّع الماء البارد على عمّال التوصيل أو العمّال القريبين."],
 ["free","ha",0,60,"pf","bb","","","Yes hour","For one hour, say yes to every safe suggestion from your friend.","ساعة «نعم»","لساعة واحدة، قل نعم لكل اقتراح آمن من صديقك."],
 ["free","hb",0,30,"apfm","ih","","","Learn a magic trick","Master one card trick and perform it today.","تعلّم خدعة سحرية","أتقن خدعة ورق واحدة واعرضها اليوم."]
+// Added to fill gaps (appended at the end so saved favourites and history keep their ids)
+,["food","bhr",0,60,"apfm","ih","","","Fridge-raid picnic","Make a picnic from whatever is already in your kitchen and eat it somewhere new in the house.","نزهة من الثلاجة","حضّر نزهة مما هو موجود في مطبخك وتناولها في ركن جديد من البيت."]
+,["food","beh",0,30,"apfm","ih","","","Copy a café drink at home","Recreate your favourite café drink with what you have and rate it out of ten.","مشروب المقهى في البيت","أعد تحضير مشروبك المفضّل من المقهى بما لديك وقيّمه من عشرة."]
+,["food","sr",0,30,"a","ih","","","Mindful snack","Eat one snack slowly with no screen, noticing every taste.","وجبة خفيفة بتأنٍّ","تناول وجبة خفيفة ببطء ودون شاشة، وتأمّل كل نكهة."]
+,["food","hba",0,60,"apfm","ih","","","Family recipe hunt","Call an elder in the family and write down one recipe they still make.","البحث عن وصفة العائلة","اتصل بأحد كبار العائلة واكتب وصفة ما زال يحضّرها."]
+,["food","eh",1,60,"fm","ih","","","Speed-cooking race","Two teams, thirty minutes, one simple dish. The judge tastes blind.","سباق الطبخ السريع","فريقان وثلاثون دقيقة وطبق بسيط، والحكم يتذوّق دون أن يعرف صاحب الطبق."]
+,["adv","srh",0,60,"apfm","oo","~","","Barefoot beach walk","Walk slowly along the shore at sunrise or sunset and leave your phone in your bag.","مشي حافياً على الشاطئ","امشِ ببطء على الشاطئ عند الشروق أو الغروب واترك هاتفك في الحقيبة."]
+,["adv","sh",1,60,"apfm","bo","","","Sea-breeze drive","Drive along the coast at sunset with the windows down and your favourite songs on.","جولة مع نسيم البحر","قد السيارة على الساحل وقت الغروب مع فتح النوافذ وأغانيك المفضّلة."]
+,["adv","rbh",0,60,"apfm","oo","~","marassi","Seaside walk at Marassi","Walk along the beachfront promenade at Marassi after sunset.","نزهة بحرية في مراسي","تمشَّ على الممشى البحري في مراسي بعد الغروب."]
+,["relax","ers",0,15,"a","ih","","","Dance it out","Put on three upbeat songs and dance like nobody's watching.","ارقص وتخلّص من التوتر","شغّل ثلاث أغانٍ حماسية وارقص كأن لا أحد يراك."]
+,["relax","ar",0,30,"a","bb","","","New tea ritual","Brew a tea you've never tried and drink it slowly somewhere quiet.","طقس شاي جديد","حضّر نوع شاي لم تجرّبه واشربه ببطء في مكان هادئ."]
+,["create","eh",0,30,"apfm","ih","","","Music-video challenge","Film a 30-second music video to any song using only household props.","تحدّي الفيديو الموسيقي","صوّر فيديو موسيقياً من 30 ثانية لأي أغنية باستخدام أغراض البيت فقط."]
+,["create","abr",0,60,"a","oo","~","pearling","Sketch old Muharraq","Sit in the shade of an old alley on the Pearling Path and sketch a doorway.","ارسم المحرق القديمة","اجلس في ظل زقاق قديم على طريق اللؤلؤ وارسم أحد الأبواب."]
+,["create","se",0,15,"a","ih","","","Scribble release","Fill a page with fast scribbles, then turn them into a drawing.","خربشة للتنفيس","املأ صفحة بخربشات سريعة ثم حوّلها إلى رسمة."]
+,["friends","sr",0,60,"f","bo","~","","Vent and walk","Meet a friend for a walk where you each get ten minutes to vent.","فضفضة ومشي","التقِ بصديق في نزهة مشي، ولكل منكما عشر دقائق للفضفضة."]
+,["friends","sbh",0,60,"f","ih","","","Guess-who playlist","Everyone adds five songs to a shared playlist. Play it and guess who picked each one.","خمّن صاحب الأغنية","يضيف كل شخص خمس أغانٍ إلى قائمة مشتركة، ثم خمّنوا من اختار كل أغنية."]
+,["family","sr",0,15,"m","ih","","","Family calm-down circle","Sit together, take five slow breaths, then each share one good thing about today.","حلقة هدوء عائلية","اجلسوا معاً وخذوا خمسة أنفاس هادئة، ثم يشارك كل شخص شيئاً جميلاً من يومه."]
+,["family","ehb",0,30,"m","ih","","","Living-room obstacle course","Build a safe course with cushions and chairs and time each person.","مسار عقبات في الصالة","اصنعوا مساراً آمناً بالوسائد والكراسي واحسبوا وقت كل شخص."]
+,["free","es",0,15,"apfm","bb","","","Ten-minute power burst","Set a timer and do as many star jumps, squats and dance moves as you can.","انطلاقة عشر دقائق","اضبط مؤقتاً وأدِّ أكبر عدد من القفزات والقرفصاء وحركات الرقص."]
+,["free","srb",0,15,"apfm","oo","~","","Cloud or star gazing","Lie down, look up and name the shapes you see for fifteen minutes.","تأمّل الغيوم أو النجوم","استلقِ وانظر إلى الأعلى وسمِّ الأشكال التي تراها لمدة ربع ساعة."]
+,["free","aeb",0,60,"apf","oo","~","","Walk a street you always drive past","Pick a nearby street you only ever see from the car and walk it end to end.","اكتشف شارعاً جديداً","اختر شارعاً قريباً لا تراه إلا من السيارة وامشِ فيه من أوله لآخره."]
+,["free","rab",0,30,"apfm","ih","","","Learn one constellation","Use a free sky-map app to learn one constellation, then find it tonight.","تعلّم برجاً نجمياً","استخدم تطبيق خريطة سماء مجانياً لتتعلّم برجاً واحداً ثم ابحث عنه الليلة."]
+,["play","sr",0,30,"a","ih","","","Cosy puzzle game","Play a calm puzzle game on your phone for half an hour.","لعبة ألغاز هادئة","العب لعبة ألغاز هادئة على هاتفك لنصف ساعة."]
+,["play","aeh",0,60,"pfm","ih","","","Torch hide-and-seek","Lights off, torches on. Play a few safe rounds at home.","الغميضة بالمصابيح","أطفئوا الأضواء وأشعلوا المصابيح، والعبوا جولات آمنة في البيت."]
+,["fit","bhe",0,30,"apfm","bb","","","Learn a trick shot","Practise one skill for 30 minutes: juggling, a keepy-uppy record or a basketball shot.","تعلّم حركة مهارية","تدرّب 30 دقيقة على مهارة: التلاعب بالكرات أو رقم قياسي في تنطيط الكرة أو رمية سلة."]
+,["couple","beh",0,60,"p","ih","","","Silly challenge night","Take turns setting each other funny two-minute challenges.","ليلة التحديات الطريفة","تبادلا وضع تحديات طريفة مدة كل منها دقيقتان."]
+,["couple","sr",0,15,"p","bb","","","Ten-minute check-in","Phones away. Each answers: what was hard, what was good, what do you need?","حديث العشر دقائق","الهواتف جانباً، ويجيب كل منكما: ما الصعب، وما الجميل، وماذا تحتاج؟"]
+,["couple","eah",0,60,"p","oo","~","","Sunset race walk","Pick a landmark you can both see and race-walk to it.","سباق مشي عند الغروب","اختارا معلماً تريانه وتسابقا مشياً حتى تصلا إليه."]
+,["ld","es",0,30,"l","ih","","","Remote workout together","Do the same 20-minute workout on a video call.","تمرين مشترك عن بُعد","أدّيا التمرين نفسه لمدة 20 دقيقة في مكالمة فيديو."]
+,["ld","ab",0,60,"l","ih","","","Virtual city walk","Explore a city neither of you has visited with street-view maps, together on a call.","جولة افتراضية في مدينة","استكشفا مدينة لم يزرها أيّ منكما عبر خرائط الشوارع معاً في مكالمة."]
+,["solo","es",0,30,"a","oo","~","","Solo power walk","Walk fast for 30 minutes with your most upbeat playlist.","مشي سريع وحدك","امشِ بسرعة لمدة 30 دقيقة مع أكثر قائمة أغانٍ حماسية لديك."]
+,["solo","bar",0,60,"a","oo","~","qaisariya","Wander Qaisariya Souq","Stroll the old souq in Muharraq and notice the smells, sounds and old shopfronts.","جولة في سوق القيصرية","تجوّل في السوق القديم بالمحرق ولاحظ الروائح والأصوات وواجهات المحلات القديمة."]
 ];
 
 /* Conversation cards for couples (together or apart) */

@@ -70,12 +70,35 @@ function fits(a, o) {
   return true;
 }
 const opts = over => ({ cat: P.cat, mood: P.mood, budget: P.budget, time: P.time, comp: P.comp, io: P.io, at: P.at, area: P.area, ...over });
-function pool(over) {
+/* Never an empty jar: if nothing fits exactly, ignore as few choices as possible, least important first.
+   Weather and season rules are never ignored. Budget is ignored only when nothing else works. */
+const RELAX = [["area", 1], ["mood", 2], ["io", 3], ["at", 3], ["comp", 4], ["time", 5], ["cat", 6], ["budget", 20]];
+const isSet = (o, k) => k === "cat" ? o.cat !== "all" : k === "area" ? o.area !== "any" : o[k] !== "" && o[k] !== undefined;
+const clearKey = (o, k) => { o[k] = k === "cat" ? "all" : k === "area" ? "any" : ""; };
+function pool(over, keep = []) {
   const o = opts(over);
-  let list = A.filter(a => fits(a, o)), loosened = false;
-  if (!list.length && o.mood) { list = A.filter(a => fits(a, { ...o, mood: "" })); loosened = list.length > 0; }
-  return { list, loosened, o };
+  const exact = A.filter(a => fits(a, o));
+  if (exact.length) return { list: exact, relaxed: [], o };
+  const groups = RELAX.filter(([k]) => isSet(o, k) && !keep.includes(k));
+  const subsets = [];
+  for (let m = 1; m < (1 << groups.length); m++) {
+    let cost = 0; const ks = [];
+    groups.forEach(([k, c], i) => { if (m & (1 << i)) { cost += c; ks.push(k); } });
+    subsets.push([cost, ks]);
+  }
+  subsets.sort((x, y) => x[0] - y[0] || x[1].length - y[1].length);
+  for (const [, ks] of subsets) {
+    const q = { ...o, softMood: o.mood, softArea: o.area };
+    ks.forEach(k => clearKey(q, k));
+    const list = A.filter(a => fits(a, q));
+    if (list.length) return { list, relaxed: ks, o: q };
+  }
+  return { list: [], relaxed: [], o };
 }
+const relaxNames = ks => {
+  const t = tr(), lab = { area: t.area, mood: t.mood, io: t.setting, at: t.where, comp: t.company, time: t.time, cat: t.cat, budget: t.budget };
+  return ks.map(k => lab[k]).join(P.lang === "ar" ? "، " : ", ");
+};
 
 /* ---------- personalisation (rule-based, on device) ---------- */
 const doneCount = id => S.hist.filter(h => h.id === id).length;
@@ -91,8 +114,9 @@ function affinity() {
 }
 function weigh(a, o, aff) {
   let w = 1;
-  if (o.mood && a.m.includes(o.mood)) w *= 2;
-  if (o.area !== "any" && inArea(a, o.area)) w *= 3;
+  const mood = o.mood || o.softMood, area = o.area !== "any" ? o.area : (o.softArea || "any");
+  if (mood && a.m.includes(mood)) w *= 2;
+  if (area !== "any" && inArea(a, area)) w *= 3;
   w *= 1 + (aff[a.c] || 0) * 1.5;
   if (isFav(a.id)) w *= 1.3;
   w *= Math.pow(0.35, S.skips[a.id] || 0);
@@ -111,8 +135,9 @@ function choose(list, o) {
 }
 function reasons(a, o) {
   const t = tr(), out = [], aff = affinity();
-  if (o.mood && a.m.includes(o.mood)) out.push(t.whyMood(t.moods[o.mood]));
-  if (o.area && o.area !== "any" && inArea(a, o.area)) out.push(t.whyArea(AREAS[o.area][P.lang]));
+  const mood = o.mood || o.softMood, area = o.area && o.area !== "any" ? o.area : (o.softArea || "any");
+  if (mood && a.m.includes(mood)) out.push(t.whyMood(t.moods[mood]));
+  if (area !== "any" && inArea(a, area)) out.push(t.whyArea(AREAS[area][P.lang]));
   if ((aff[a.c] || 0) >= 0.6) out.push(t.whyLike(catName(a.c)));
   if (!doneCount(a.id) && out.length < 2) out.push(t.whyFresh);
   return out.slice(0, 3);
@@ -254,11 +279,13 @@ function filterChips() {
   return out;
 }
 function renderJar() {
-  const t = tr(), { list, loosened } = pool();
+  const t = tr(), { list, relaxed } = pool();
   paintNotes(list);
-  $("hint").innerHTML = list.length
-    ? esc(t.matches(list.length)) + (loosened ? " · " + esc(t.moodLoosened) : "")
-    : `${esc(t.noMatch)} <button type="button" id="clearF">${esc(t.loosen)}</button>`;
+  $("hint").innerHTML = !list.length
+    ? `${esc(t.noMatch)} <button type="button" id="clearF">${esc(t.loosen)}</button>`
+    : relaxed.length
+      ? `<span class="closest">${esc(t.closest(relaxNames(relaxed)))}</span> <button type="button" id="clearF">${esc(t.loosen)}</button>`
+      : esc(t.matches(list.length));
   $("draw").disabled = !list.length;
   const d = dailyAct();
   $("dailyTitle").textContent = L(d)[0];
@@ -327,7 +354,7 @@ function renderSettings() {
 function renderAll() { renderCats(); renderTools(); renderJar(); renderCouples(); renderProgress(); renderSaved(); renderSettings(); if (veilOpen()) fillCard(); renderSheet(); }
 
 /* ---------- reveal card ---------- */
-let cur = null, curDaily = false, curOpts = null, curDone = false;
+let cur = null, curDaily = false, curOpts = null, curDone = false, curRelaxed = [];
 const veilOpen = () => $("veil").classList.contains("on");
 function fillCard() {
   const a = cur, t = tr(), [title, text] = L(a);
@@ -348,15 +375,15 @@ function fillCard() {
   if (a.io !== "i" && a.f.includes("~") && (wxNow() === "hot" || !coolSeason())) tips.push(t.coolTip);
   if (a.f.includes("w")) tips.push(t.waterTip);
   $("rTip").hidden = !tips.length; $("rTip").textContent = tips.join(" ");
-  const why = curDaily ? [t.whyDaily] : reasons(a, curOpts || opts());
+  const why = curDaily ? [t.whyDaily] : [...(curRelaxed.length ? [t.whyClosest(relaxNames(curRelaxed))] : []), ...reasons(a, curOpts || opts())];
   $("rWhy").hidden = !why.length; $("rWhy").textContent = why.length ? `${t.why}: ${why.join(" · ")}` : "";
   const f = isFav(a.id);
   press($("rSave"), f); $("rSave").querySelector("span").textContent = f ? t.saved : t.save;
   $("didIt").disabled = curDone; $("didIt").textContent = curDone ? "✓ " + t.didIt : t.didIt;
   $("shareBox").hidden = true;
 }
-function showCard(a, o, daily) {
-  cur = a; curOpts = o; curDaily = !!daily; curDone = false;
+function showCard(a, o, daily, relaxed) {
+  cur = a; curOpts = o; curDaily = !!daily; curDone = false; curRelaxed = relaxed || [];
   S.seen = [a.id, ...S.seen.filter(x => x !== a.id)].slice(0, 12); save();
   fillCard();
   $("veil").classList.add("on");
@@ -369,7 +396,7 @@ let busy = false;
 const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 async function drawJar() {
   if (busy) return;
-  const { list, o } = pool();
+  const { list, o, relaxed } = pool();
   if (!list.length) return;
   busy = true; $("draw").disabled = true; $("draw").textContent = tr().drawing;
   const a = choose(list, o);
@@ -381,16 +408,16 @@ async function drawJar() {
   fly.style.setProperty("--c", CATS[a.c].col);
   fly.classList.remove("go"); void fly.offsetWidth; fly.classList.add("go");
   await wait(550);
-  showCard(a, o);
+  showCard(a, o, false, relaxed);
   await wait(300);
   lid.classList.remove("open"); jar.classList.remove("shake");
   busy = false; $("draw").disabled = false; $("draw").textContent = tr().shake;
 }
 function drawDate() {
   const cat = P.cp === "apart" ? "ld" : "couple";
-  const { list, o } = pool({ cat, comp: "", area: P.area });
+  const { list, o, relaxed } = pool({ cat, comp: "", area: P.area }, ["cat"]);
   const use = list.length ? list : A.filter(a => a.c === cat);
-  showCard(choose(use, o), o);
+  showCard(choose(use, o), o, false, relaxed);
 }
 
 function complete() {
@@ -446,7 +473,8 @@ function renderSheet() {
     `<div class="fg"><p>${esc(t[label])}</p><div role="group" aria-label="${esc(t[label])}">` +
     [["", t.any], ...items()].map(([v, n]) => `<button type="button" id="f-${g}-${v || "any"}" data-g="${g}" data-v="${v}" aria-pressed="${String(P[g]) === v}">${esc(n)}</button>`).join("") +
     `</div></div>`).join("");
-  $("sheetCount").textContent = t.matches(pool().list.length);
+  const r = pool();
+  $("sheetCount").textContent = r.relaxed.length ? t.closestShort : t.matches(r.list.length);
 }
 
 /* ---------- navigation ---------- */

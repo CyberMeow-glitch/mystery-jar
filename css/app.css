@@ -120,6 +120,7 @@ html:lang(ar) #jarLabel{font-family:"Noto Kufi Arabic",sans-serif;font-weight:70
 .big{width:min(100%,340px);margin:6px auto 0;min-height:58px;font-size:18px}
 .hint{text-align:center;color:var(--soft);font-size:15px;margin:12px 0 0}
 .hint button{background:none;border:0;color:#f0c45a;font-weight:700;text-decoration:underline;padding:8px}
+.hint .closest{color:#ffe3a3}
 .smart{text-align:center;font-size:13px;color:var(--soft);opacity:.85;margin:4px 0 0}
 
 /* couples */

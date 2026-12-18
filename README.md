@@ -7,7 +7,7 @@ A Bahrain-focused lifestyle and activity picker. Shake a glowing jar and a folde
 |---|---|
 | `index.html` | Page layout: jar, tabs, cards, filter sheet |
 | `css/app.css` | Purple and gold design, light/dark modes, RTL, animations |
-| `js/data.js` | 169 activities (EN + AR), Bahrain areas and landmarks, 30 conversation cards, 15 partner challenges |
+| `js/data.js` | 200 activities (EN + AR), Bahrain areas and landmarks, 30 conversation cards, 15 partner challenges |
 | `js/i18n.js` | All interface text in English and Arabic |
 | `js/app.js` | Picking engine, filters, weather rules, XP/levels/streaks/achievements, favourites, history, sharing, sound |
 | `sw.js` | Service worker: saves the app for offline use |
